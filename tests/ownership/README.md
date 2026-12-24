@@ -4,7 +4,7 @@
 
 VersyPDF is stubbed: nothing is parsed or signed. The certificate passed to `SIGN PDF` is a synthetic byte string. No key, certificate or keychain is used.
 
-- `control_cmd_sign_pdf_*`: the LIVE `SIGN PDF` command paths. These pass on both trees.
+- `control_cmd_sign_pdf_*`: the LIVE `SIGN PDF` command paths. These pass on both trees, except that `control_cmd_sign_pdf_success` fails on trees whose `C_BLOB.cpp` disposes of 4D's BLOB handle.
 - `defect_dormant_*`: `ob_get_*` helpers (built, with no caller) that did not clear the owned `PA_GetObjectProperty` result.
 - `hardening_*`: failed `PA_GetObjectProperty` and `JSON Stringify` (1217) results must be neither read nor cleared.
 

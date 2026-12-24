@@ -21,6 +21,7 @@ OUT=$(mktemp -d)
 trap 'rm -rf "$OUT"' EXIT
 
 EXPECTED_BASELINE_FAILURES="
+control_cmd_sign_pdf_success
 defect_dormant_ob_get_a_result_not_cleared
 defect_dormant_ob_get_n_wrong_kind_not_cleared
 defect_dormant_ob_get_b_wrong_kind_not_cleared

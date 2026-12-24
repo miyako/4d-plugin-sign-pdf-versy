@@ -531,7 +531,10 @@ bool control_cmd_sign_pdf_success() {
     SignCall c = sign_call(pdf, blob("SYNTHETIC-PKCS12-BYTES"));
     call_sign_pdf(c);
     bool ok = result_is((Obj *)c.result, true, 0);
-    ok &= check(!g_handles.count(pdf), "original BLOB handle disposed when replaced");
+    /* The original handle belongs to 4D, which disposes of it once it is replaced. */
+    bool kept = c.pdf != (PA_Handle)pdf && g_handles.count(pdf);
+    ok &= check(kept, "original BLOB handle left for 4D to dispose of");
+    if(kept) free_handle(pdf);
     ok &= check(blob_bytes(c.pdf) == "%PDF-1.7 synthetic%SYNTHETIC-SIGNATURE", "signed bytes returned in $1");
     ok &= check(g_signed_cert == "SYNTHETIC-PKCS12-BYTES" && g_signed_name == "Synthetic Signer"
                 && g_signed_reason == "synthetic test" && g_signed_password == "not-a-password", "params passed to the stub");
